@@ -332,7 +332,7 @@ def c_situations(_: str = "") -> str:
     return (f'<div class="tabs"><div class="tablist" role="tablist" aria-label="Votre profil">{"".join(tabs)}</div>'
             f'{"".join(panels)}<div class="gbar sbar"><div class="gprog" aria-hidden="true"><i></i></div>'
             f'<div class="arrows">{arrows}</div></div></div>'
-            f'<p class="after-gal">Votre cas n\'est pas dans la liste ? <a class="lnk" href="tel:+33665301490">Appelez-nous au 06 65 30 14 90</a> '
+            f'<p class="after-gal" data-nosnippet>Votre cas n\'est pas dans la liste ? <a class="lnk" href="tel:+33665301490">Appelez-nous au 06 65 30 14 90</a> '
             f'ou <a class="lnk" href="{VISIT_URL}">demandez une visite</a> : nous vous orienterons.</p>')
 
 
