@@ -101,4 +101,4 @@ Avant : dans OVH > Zone DNS, **regarder les entrées existantes** pour `www` et 
 - La messagerie OVH a ses propres limites d'envoi (largement suffisantes pour des demandes de visite) : en cas de doute, les consulter dans l'espace client OVH.
 - L'ancien limiteur « 5 demandes par heure et par adresse » n'existe plus. Il reste le champ piège, le délai minimal de remplissage, et le blocage des messages pleins de liens.
 - L'ancienne version Apache/PHP (`envoi.php`, `.htaccess`) est conservée dans `../hebergement-apache/`. Elle ne sert plus.
-- Données encore à confirmer avec le dirigeant : délai d'intervention, horaires « ouvert 24h/24 » repris de la fiche Google.
+- Données encore à confirmer avec le dirigeant : délai d'intervention. Horaires alignés sur la fiche Google le 30/11/2026 : lundi au samedi, 6 h – 20 h.

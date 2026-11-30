@@ -770,9 +770,10 @@ def business() -> dict:
         biz["foundingDate"] = CFG["founded"]
     if CFG.get("founder"):
         biz["founder"] = {"@type": "Person", "name": CFG["founder"]}
+    # Horaires alignés sur la fiche Google (novembre 2026) : du lundi au samedi, 6 h – 20 h, fermé le dimanche
     biz["openingHoursSpecification"] = [{
-        "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]}]
+        "@type": "OpeningHoursSpecification", "opens": "06:00", "closes": "20:00",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]}]
     if CFG["legal"].get("siret"):
         biz["identifier"] = {"@type": "PropertyValue", "propertyID": "SIRET", "value": CFG["legal"]["siret"]}
     return biz
