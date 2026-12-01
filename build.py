@@ -50,6 +50,8 @@ PHOTOS = {
     "sol-tomettes-degage": ("Pièce vide au sol en tomettes", "Sol dégagé", "Après nettoyage"),
     "materiaux-platre-evacuer": ("Matériaux et plâtre à évacuer", "Matériaux", "À évacuer"),
     "fourgon-meubles": ("Fourgon chargé de meubles débarrassés", "Fourgon chargé", "Petits volumes"),
+    "fourgon-plein-cartons-sacs": ("Fourgon rempli de cartons, de sacs et de planches à évacuer", "Fourgon plein", "Chantier en cours"),
+    "fourgon-urgences-debarras-chantier": ("Fourgon Urgences Débarras garé devant un chantier, porte arrière ouverte", "Notre fourgon", "Sur chantier"),
 }
 SQUARE = 640  # toutes les photos de chantier font 640 × 640
 
