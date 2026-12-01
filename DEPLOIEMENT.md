@@ -73,8 +73,8 @@ Avant : dans OVH > Zone DNS, **regarder les entrées existantes** pour `www` et 
 - [ ] Formulaire : un dernier envoi réel sur le vrai domaine, reçu dans `info@urgencesdebarras.fr`.
 - [ ] Redirections des anciennes adresses : ouvrir `www.urgencesdebarras.fr/contact/`, `/tarifs/`, `/qui-sommes-nous/`, `/politique-de-confidentialite/`, `/retractation/`, `/parametres-des-cookies/`. Chacune doit arriver sur la bonne page du nouveau site.
 - [ ] Mentions légales et Confidentialité : lues une fois, tout est exact.
-- [ ] **Google Search Console** (search.google.com/search-console) : ajouter le domaine, valider par un enregistrement TXT à créer dans la zone DNS OVH, puis envoyer le sitemap `https://www.urgencesdebarras.fr/sitemap.xml` et demander l'inspection de l'accueil.
-- [ ] **Fiche Google** : vérifier que le site indiqué est `https://www.urgencesdebarras.fr/`.
+- [ ] **Google Search Console** (search.google.com/search-console) : ajouter le domaine, valider par un enregistrement TXT à créer dans la zone DNS OVH, puis envoyer le sitemap `https://urgencesdebarras.fr/sitemap.xml` et demander l'inspection de l'accueil.
+- [ ] **Fiche Google** : vérifier que le site indiqué est `https://urgencesdebarras.fr/`.
 - [ ] Le téléphone de l'entreprise (06 65 30 14 90) et l'adresse (40 rue Jules Ferry, 29200 Brest) sont identiques sur le site et sur la fiche Google.
 
 ---
@@ -102,3 +102,7 @@ Avant : dans OVH > Zone DNS, **regarder les entrées existantes** pour `www` et 
 - L'ancien limiteur « 5 demandes par heure et par adresse » n'existe plus. Il reste le champ piège, le délai minimal de remplissage, et le blocage des messages pleins de liens.
 - L'ancienne version Apache/PHP (`envoi.php`, `.htaccess`) est conservée dans `../hebergement-apache/`. Elle ne sert plus.
 - Données encore à confirmer avec le dirigeant : délai d'intervention. Horaires alignés sur la fiche Google le 30/11/2026 : lundi au samedi, 6 h – 20 h.
+
+## Adresse canonique (1er décembre 2026)
+
+Le site est servi sur `https://urgencesdebarras.fr/` (sans www), l'adresse que Google classait avant la refonte. Dans Cloudflare : domaine personnalisé `urgencesdebarras.fr` sur le projet Pages, et règle de redirection « www vers racine » (301) de `www.urgencesdebarras.fr` vers `https://urgencesdebarras.fr/`.

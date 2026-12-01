@@ -46,7 +46,7 @@ Bricolage Grotesque et Instrument Sans (licence SIL Open Font License), réduite
 3. **Avis clients** : pour afficher des avis sur le site, les recopier tels quels depuis la fiche Google dans `src/config.json` → `reviews` (`{"author": "Prénom N.", "text": "..."}`). Sans avis renseignés, le site affiche un lien vers la fiche Google.
 4. **Confidentialité** : la page indique une conservation des demandes de trois ans au plus après le dernier échange. À respecter, ou à modifier dans `src/pages/91-confidentialite.html`.
 5. **Mise en ligne** : envoyer le contenu de `dist/` à Cloudflare Pages (voir `DEPLOIEMENT.md`). Les en-têtes et les redirections sont dans `_headers` et `_redirects`.
-6. **Google** : déclarer `https://www.urgencesdebarras.fr/sitemap.xml` dans la Search Console, et ajouter le lien du site sur la fiche Google Business Profile.
+6. **Google** : déclarer `https://urgencesdebarras.fr/sitemap.xml` dans la Search Console, et ajouter le lien du site sur la fiche Google Business Profile.
 
 ## Contenu : règles suivies
 

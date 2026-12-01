@@ -3,4 +3,4 @@ Allow: /
 Disallow: /envoi
 Disallow: /merci/
 
-Sitemap: https://www.urgencesdebarras.fr/sitemap.xml
+Sitemap: https://urgencesdebarras.fr/sitemap.xml
