@@ -317,6 +317,7 @@ dialog.zoom img{max-width:94vw;max-height:88vh;border:2px solid var(--black);bor
 .ba .tag.r{right:12px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ba:focus-within{outline:3px solid var(--black);outline-offset:3px}
+.ba.v{aspect-ratio:3/4;max-width:480px;margin-inline:auto}
 .cap{margin-top:12px;color:var(--grey);font-size:14px;text-align:center}
 .feat .cap{display:none}
 
