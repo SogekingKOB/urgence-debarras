@@ -52,6 +52,8 @@ PHOTOS = {
     "fourgon-meubles": ("Fourgon chargé de meubles débarrassés", "Fourgon chargé", "Petits volumes"),
     "fourgon-plein-cartons-sacs": ("Fourgon rempli de cartons, de sacs et de planches à évacuer", "Fourgon plein", "Chantier en cours"),
     "fourgon-urgences-debarras-chantier": ("Fourgon Urgences Débarras garé devant un chantier, porte arrière ouverte", "Notre fourgon", "Sur chantier"),
+    "debarras-garage-guipavas-avant-g": ("Garage encombré de chaises, de caisses et de bacs avant le débarras, à Guipavas", "Garage à Guipavas", "Avant débarras"),
+    "debarras-garage-guipavas-apres-g": ("Le même garage à Guipavas vidé, étagères en bois dégagées et sol balayé", "Garage à Guipavas", "Après débarras"),
 }
 SQUARE = 640  # toutes les photos de chantier font 640 × 640
 
@@ -184,16 +186,31 @@ def c_gallery(arg: str) -> str:
     return f'{swipe}<div class="{cls}">{"".join(figs)}</div>'
 
 
-def c_beforeafter(_: str = "") -> str:
+# Avant / après disponibles : (photo avant, texte avant, photo après, texte après, largeur, hauteur, légende)
+BEFORE_AFTER = {
+    "hangar": ("grange-avant", "Hangar ouvert encombré de débris, de matelas et de pneus avant l’intervention",
+               "grange-apres", "Le même hangar entièrement vidé, au sol dégagé", 960, 720,
+               "Un hangar vidé de tout ce qui l’encombrait, sol dégagé. Deux photos du même chantier : faites glisser le curseur."),
+    "garage-guipavas": ("debarras-garage-guipavas-avant",
+                        "Garage à Guipavas encombré de chaises, de caisses, de bacs et d’objets sur les étagères, avant le débarras",
+                        "debarras-garage-guipavas-apres",
+                        "Le même garage à Guipavas après le débarras : étagères en bois vidées, sol dégagé et balayé", 960, 1280,
+                        "Un garage à Guipavas, avant et après notre passage. Deux photos du même chantier : faites glisser le curseur."),
+}
+
+
+def c_beforeafter(arg: str = "") -> str:
     """Avant / après : un curseur à glisser (le champ de saisie est invisible, il porte le clavier et le tactile)."""
+    b, b_alt, a, a_alt, w, h, cap = BEFORE_AFTER[arg or "hangar"]
+    cls = "ba v" if h > w else "ba"
     return (
-        '<figure class="ba" style="--p:50%">'
-        f'{img_tag("grange-avant", "Hangar ouvert encombré de débris, de matelas et de pneus avant l’intervention", 960, 720, cls="b")}'
-        f'{img_tag("grange-apres", "Le même hangar entièrement vidé, au sol dégagé", 960, 720, cls="a")}'
+        f'<figure class="{cls}" style="--p:50%">'
+        f'{img_tag(b, b_alt, w, h, cls="b")}'
+        f'{img_tag(a, a_alt, w, h, cls="a")}'
         '<span class="tag l">Avant</span><span class="tag r">Après</span>'
         f'<span class="hd" aria-hidden="true"><span class="knob">{icon("drag")}</span></span>'
         '<input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">'
-        '</figure><p class="cap">Un hangar vidé de tout ce qui l’encombrait, sol dégagé. Deux photos du même chantier : faites glisser le curseur.</p>'
+        f'</figure><p class="cap">{cap}</p>'
     )
 
 
@@ -442,7 +459,7 @@ def faq_items(items: list, open_first: bool = False) -> str:
 def c_faqall(page: dict, all_pages: list[dict]) -> str:
     seen, groups = set(page_q for page_q, _ in page.get("faq", [])), []
     for p in all_pages:
-        if p is page or not p.get("faq") or p.get("noindex"):
+        if p is page or not p.get("faq") or p.get("noindex") or p.get("faq_local"):
             continue
         items = [(q, a) for q, a in p["faq"] if q not in seen]
         seen.update(q for q, _ in items)
@@ -605,7 +622,8 @@ HERO_OBJECTS = [("Armoire", 2, 8), ("Cartons", 20, 4), ("Frigo", 40, 2), ("Matel
 def crumbs_list(p: dict) -> list[tuple[str, str]]:
     if p["path"] == "/":
         return []
-    return [("/", "Accueil"), (p["path"], p.get("crumb") or p["h1_plain"])]
+    parent = [tuple(p["parent"])] if p.get("parent") else []
+    return [("/", "Accueil"), *parent, (p["path"], p.get("crumb") or p["h1_plain"])]
 
 
 def c_crumbs(p: dict) -> str:
@@ -797,7 +815,8 @@ def schema(p: dict) -> str:
     if p.get("service"):
         graph.append({"@type": "Service", "name": p["service"], "serviceType": "Débarras",
                       "url": url, "provider": {"@id": f"{SITE}/#entreprise"},
-                      "areaServed": {"@type": "AdministrativeArea", "name": "Finistère"}})
+                      "areaServed": ({"@type": "City", "name": p["city"]} if p.get("city")
+                                     else {"@type": "AdministrativeArea", "name": "Finistère"})})
     if p.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
