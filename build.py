@@ -735,7 +735,7 @@ def hero(p: dict) -> str:
   <div class="pile" aria-hidden="true">{objs}</div>
   <div class="wrap hero-in">
     <div class="txt">
-      <p class="kicker"><i></i>Débarras et nettoyage · Brest et Finistère</p>
+      <p class="kicker"><i></i>Entreprise de débarras · Brest et Finistère</p>
       <h1>{h1}</h1>{sub}
       <div class="cta"><a class="btn" href="{VISIT_URL}">{icon("cal")}Demander une visite gratuite</a><a class="btn o" href="tel:{TEL}">{icon("phone")}<span class="tel">{e(TEL_TXT)}</span></a></div>
       <button type="button" class="replay" hidden>{icon("redo")}Revoir le débarras</button>
