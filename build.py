@@ -54,6 +54,9 @@ PHOTOS = {
     "fourgon-urgences-debarras-chantier": ("Fourgon Urgences Débarras garé devant un chantier, porte arrière ouverte", "Notre fourgon", "Sur chantier"),
     "debarras-garage-guipavas-avant-g": ("Garage encombré de chaises, de caisses et de bacs avant le débarras, à Guipavas", "Garage à Guipavas", "Avant débarras"),
     "debarras-garage-guipavas-apres-g": ("Le même garage à Guipavas vidé, étagères en bois dégagées et sol balayé", "Garage à Guipavas", "Après débarras"),
+    "debarras-magasin-quimper-salle-avant-g": ("Salle d'un magasin à Quimper avant le débarras : panneaux et meuble de présentation le long du mur en pierre", "Magasin à Quimper", "Avant débarras"),
+    "debarras-magasin-quimper-salle-apres-g": ("La même salle du magasin à Quimper vidée, murs en pierre et parquet dégagés", "Magasin à Quimper", "Après débarras"),
+    "debarras-magasin-quimper-niche-apres-g": ("Magasin à Quimper après le débarras : salle vide jusqu'au pilier en brique, prête pour les travaux", "Magasin à Quimper", "Prêt pour les travaux"),
 }
 SQUARE = 640  # toutes les photos de chantier font 640 × 640
 
@@ -196,6 +199,11 @@ BEFORE_AFTER = {
                         "debarras-garage-guipavas-apres",
                         "Le même garage à Guipavas après le débarras : étagères en bois vidées, sol dégagé et balayé", 960, 1280,
                         "Un garage à Guipavas, avant et après notre passage. Deux photos du même chantier : faites glisser le curseur."),
+    "magasin-quimper": ("debarras-magasin-quimper-avant",
+                        "Magasin à Quimper avant le débarras : meubles de présentation, câbles et matériel devant le mur en pierre",
+                        "debarras-magasin-quimper-apres",
+                        "Le même mur en pierre du magasin à Quimper après le débarras : salle vidée, parquet dégagé", 960, 1280,
+                        "Un magasin à Quimper, avant et après notre passage. Deux photos du même chantier : faites glisser le curseur."),
 }
 
 
