@@ -416,8 +416,13 @@ def c_yn(arg: str = "") -> str:
             '<p class="note">Nous le prévoyons au devis : ces éléments suivent des filières particulières.</p></div></div>')
 
 
+CITY_PAGES = {"Guipavas": "/debarras-guipavas/"}
+
+
 def c_zone(_: str = "") -> str:
-    blocks = "".join(f"<div><dt>{e(t)}</dt><dd>{e(', '.join(cs))}.</dd></div>" for t, cs in ZONES)
+    def city(c: str) -> str:
+        return f'<a href="{CITY_PAGES[c]}">{e(c)}</a>' if c in CITY_PAGES else e(c)
+    blocks = "".join(f"<div><dt>{e(t)}</dt><dd>{', '.join(city(c) for c in cs)}.</dd></div>" for t, cs in ZONES)
     return f'<dl class="cols">{blocks}</dl>'
 
 
