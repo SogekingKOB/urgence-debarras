@@ -23,7 +23,7 @@ Après une modification du CSS ou du JavaScript, augmenter `asset_version` dans 
 
 ## Animations : Framer Motion
 
-`src/static/assets/js/motion.js` contient Framer Motion 11.11.17 (API DOM : `animate`, `inView`, `scroll`, `stagger`, licence MIT), servi depuis le site lui-même : la politique de sécurité (`_headers`) n'autorise aucun script externe. `site.js` s'en sert pour toutes les animations. Si le visiteur préfère moins de mouvement, ou si le fichier ne charge pas, rien n'est animé et tout le contenu reste visible.
+`src/static/assets/js/motion.js` contient Framer Motion 11.11.17 (API DOM : `animate`, `inView`, `scroll`, `stagger`, licence MIT), servi depuis le site lui-même : la politique de sécurité (`_headers`) n'autorise aucun script externe, hormis Microsoft Clarity. `site.js` s'en sert pour toutes les animations. Si le visiteur préfère moins de mouvement, ou si le fichier ne charge pas, rien n'est animé et tout le contenu reste visible.
 
 Pour régénérer `motion.js` (seulement pour changer de version) :
 
@@ -34,6 +34,10 @@ npx esbuild entry.mjs --bundle --minify --format=iife --global-name=Motion --tar
 ```
 
 Puis remettre l'en-tête de licence en première ligne.
+
+## Mesure d'audience : Microsoft Clarity
+
+`clarity_id` dans `src/config.json` active Clarity et le bandeau de cookies (`consent.js`). Laissé vide, ni l'un ni l'autre n'apparaît. Clarity n'est chargé qu'après « Accepter » ; le choix est gardé six mois et se modifie par « Gérer les cookies » en pied de page. `_headers` bloque volontairement l'image `c.clarity.ms/c.gif`, qui synchronise les cookies avec Bing : l'erreur correspondante dans la console est normale. Le bloc du formulaire est masqué (`data-clarity-mask`). Si l'outil est retiré, mettre à jour aussi `src/pages/91-confidentialite.html` et `_headers`.
 
 ## Polices
 

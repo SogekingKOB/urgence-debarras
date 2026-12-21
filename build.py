@@ -541,7 +541,7 @@ def c_form(_: str = "") -> str:
     </ul>
     <p class="meta-note">Vous préférez parler de vive voix ?<br><a class="lnk" href="tel:{TEL}">{e(TEL_TXT)}</a></p>
   </aside>
-  <div class="book-main">
+  <div class="book-main" data-clarity-mask="true">
     <form id="visiteForm" action="/envoi" method="post" novalidate>
       <div class="two-up">
         <label class="f">Prénom<input name="prenom" autocomplete="given-name" required maxlength="80"></label>
@@ -751,14 +751,31 @@ def footer() -> str:
       <ul>{svc}</ul>
       <ul>{guides}</ul>
     </div>
-    <p class="legal"><span>© {year} {e(CFG["name"])}{ei}</span><span>Mis à jour le {dt.date.today().strftime("%d/%m/%Y")}</span><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></p>
+    <p class="legal"><span>© {year} {e(CFG["name"])}{ei}</span><span>Mis à jour le {dt.date.today().strftime("%d/%m/%Y")}</span><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a>{cookies_link()}</p>
   </div>
 </footer>
 <div class="bar" id="bar">
   <a class="btn" href="tel:{TEL}">{icon("phone")}Appeler</a>
   <a class="btn o" href="{VISIT_URL}">{icon("cal")}Visite gratuite</a>
 </div>
-<dialog class="zoom" id="zoom" aria-label="Photo agrandie"><img alt=""></dialog>'''
+<dialog class="zoom" id="zoom" aria-label="Photo agrandie"><img alt=""></dialog>{cookies_banner()}'''
+
+
+def cookies_link() -> str:
+    """Lien du pied de page qui rouvre le bandeau (affiché par consent.js)."""
+    return '<button type="button" data-ck-open hidden>Gérer les cookies</button>' if CFG.get("clarity_id") else ""
+
+
+def cookies_banner() -> str:
+    """Bandeau de cookies, présent seulement si un identifiant Microsoft Clarity est renseigné dans config.json."""
+    if not CFG.get("clarity_id"):
+        return ""
+    return f'''
+<section class="ck" id="ck" data-clarity="{e(CFG["clarity_id"])}" aria-labelledby="ck-t" tabindex="-1" hidden>
+  <h2 id="ck-t"><i aria-hidden="true"></i>Vos cookies, votre choix</h2>
+  <p>Avec votre accord, Microsoft Clarity enregistre les clics et le défilement pour nous aider à améliorer ce site. Vous pouvez changer d’avis en bas de page. <a href="/confidentialite/#cookies">En savoir plus</a></p>
+  <div class="ck-b"><button type="button" class="btn" data-ck="non">Refuser</button><button type="button" class="btn" data-ck="oui">Accepter</button></div>
+</section>'''
 
 
 def title_lines(h1: str) -> str:
@@ -931,6 +948,8 @@ def head(p: dict) -> str:
     # Pas d'adresse de référence pour les pages non indexées (404, merci) : elles n'ont pas d'URL publique propre
     canonical = "" if p.get("noindex") else f'<link rel="canonical" href="{url}">\n'
     og_url = "" if p.get("noindex") else f'<meta property="og:url" content="{url}">\n'
+    consent_js = (f'\n<script src="/assets/js/consent.js?v={CFG["asset_version"]}" defer></script>'
+                  if CFG.get("clarity_id") else "")
     og_img = f"{SITE}/assets/img/{p.get('og', 'equipe-benne-debarras-brest')}.webp"
     return f'''<!DOCTYPE html>
 <html lang="fr" class="no-js">
@@ -961,7 +980,7 @@ def head(p: dict) -> str:
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>{inline_css()}</style>
 <script src="/assets/js/motion.js?v={CFG["asset_version"]}" defer></script>
-<script src="/assets/js/site.js?v={CFG["asset_version"]}" defer></script>
+<script src="/assets/js/site.js?v={CFG["asset_version"]}" defer></script>{consent_js}
 {schema(p)}
 </head>'''
 
@@ -1048,6 +1067,8 @@ def main() -> None:
     (DIST / "llms.txt").write_text(llms(pages), encoding="utf-8")
     if motifs_mismatch():
         print("  ! Les situations du formulaire diffèrent entre build.py et _worker.js : les demandes seraient refusées.")
+    if not CFG.get("clarity_id"):
+        print("  ! clarity_id absent de src/config.json : ni bandeau de cookies ni Clarity, alors que /confidentialite/ les décrit.")
     missing = legal_warnings()
     print(f"{len(pages)} pages générées dans dist/ ({problems} avertissement(s) de balises).")
     if missing:

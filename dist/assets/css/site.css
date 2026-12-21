@@ -479,6 +479,19 @@ footer.site ul a{color:var(--black)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--white);border-top:2px solid var(--black)}
 .bar .btn{flex:1;min-height:50px;padding:0 10px;font-size:15px}
 @media(min-width:900px){.bar{display:none}}
+.legal button{padding:0;border:0;background:none;font:inherit;color:inherit}
+.legal button:hover{color:var(--blue);text-decoration:underline}
+
+/* ---------- Bandeau de cookies : au-dessus de la barre d'appel sur mobile, en bas à droite sur ordinateur ---------- */
+.ck{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));padding:16px;background:var(--white);border:2px solid var(--black);border-radius:16px;box-shadow:5px 5px 0 var(--blue)}
+.ck[hidden]{display:none}
+.ck h2{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.ck h2 i{width:12px;height:12px;flex:none;background:var(--blue);border:2px solid var(--black)}
+.ck p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--grey)}
+.ck a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.ck-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ck .btn{min-height:46px;padding:0 12px;font-size:15px}
+@media(min-width:900px){.ck{left:auto;right:24px;bottom:24px;width:400px;padding:20px}}
 
 /* ---------- Mentions, 404 ---------- */
 .prose.wide .cols{grid-template-columns:1fr}
