@@ -734,6 +734,7 @@ def footer() -> str:
         ("/guides/vider-maison-apres-deces-brest/", "Vider la maison après un décès"),
         ("/guides/visite-gratuite-debarras-brest/", "Comment se passe la visite"),
         ("/guides/donner-meubles-emmaus-recyclerie-brest/", "Donner meubles et objets"),
+        ("/guides/syndrome-de-diogene/", "Comprendre le syndrome de Diogène"),
     ])
     year = dt.date.today().year
     assos = ", ".join(ASSOCIATIONS[:-1]) + " et " + ASSOCIATIONS[-1]
