@@ -37,7 +37,7 @@ Puis remettre l'en-tête de licence en première ligne.
 
 ## Mesure d'audience : Microsoft Clarity
 
-`clarity_id` dans `src/config.json` active Clarity et le bandeau de cookies (`consent.js`). Laissé vide, ni l'un ni l'autre n'apparaît. Clarity n'est chargé qu'après « Accepter » ; le choix est gardé six mois et se modifie par « Gérer les cookies » en pied de page. Le bloc du formulaire est masqué (`data-clarity-mask`). Si l'outil est retiré, mettre à jour aussi `src/pages/91-confidentialite.html` et `_headers`.
+`clarity_id` dans `src/config.json` active Clarity et le bandeau de cookies (`consent.js`). Laissé vide, ni l'un ni l'autre n'apparaît. Clarity n'est chargé qu'après « Accepter » ; le choix est gardé six mois et se modifie par « Gérer les cookies » en pied de page. `_headers` bloque volontairement l'image `c.clarity.ms/c.gif`, qui synchronise les cookies avec Bing : l'erreur correspondante dans la console est normale. Le bloc du formulaire est masqué (`data-clarity-mask`). Si l'outil est retiré, mettre à jour aussi `src/pages/91-confidentialite.html` et `_headers`.
 
 ## Polices
 
