@@ -487,3 +487,14 @@ footer.site ul a{color:var(--black)}
 /* ---------- Apparitions : masquées seulement quand Framer Motion est chargé (classe « anim ») ---------- */
 html.anim [data-rv]{opacity:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+/* Avant / après côte à côte, pièce par pièce */
+.pairs{display:grid;gap:32px;margin-top:var(--gap-block)}
+@media(min-width:900px){.pairs{grid-template-columns:1fr 1fr;gap:40px 32px}}
+.pair{margin:0}
+.pair .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .zbtn{position:relative;border:2px solid var(--black);border-radius:16px;overflow:hidden;background:var(--paper)}
+.pair img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s var(--ease)}
+.pair .zbtn:hover img{transform:scale(1.04)}
+.pair .tag{position:absolute;top:10px;left:10px;padding:5px 10px;border:2px solid var(--black);border-radius:999px;background:var(--white);color:var(--black);font:700 12px/1 var(--fT);pointer-events:none}
+.pair .tag.r{background:var(--jaune)}
+.pair figcaption{margin-top:12px;font:700 20px/1.2 var(--fD)}

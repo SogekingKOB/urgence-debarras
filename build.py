@@ -222,6 +222,52 @@ def c_beforeafter(arg: str = "") -> str:
     )
 
 
+# Avant / après côte à côte, quand les deux photos ne sont pas prises du même point de vue (pas de curseur) :
+# clé : (photo avant, texte avant, photo après, texte après, légende). Photos 960 × 1280, vignettes « -s » 480 × 640.
+PAIRS = {
+    "diogene-plouzane-cuisine": (
+        "diogene-plouzane-cuisine-avant", "Cuisine d'une maison à Plouzané avant l'intervention : sol couvert de cartons, de planches et de déchets",
+        "diogene-plouzane-cuisine-apres", "La même cuisine à Plouzané après l'intervention : plans de travail dégagés, sol propre",
+        "La cuisine"),
+    "diogene-plouzane-sejour": (
+        "diogene-plouzane-sejour-avant", "Séjour d'une maison à Plouzané avant l'intervention : sacs, cartons, coussins et déchets au sol",
+        "diogene-plouzane-sejour-apres", "Le même séjour à Plouzané après l'intervention : pièce vide, carrelage propre",
+        "Le séjour"),
+    "diogene-plouzane-piece": (
+        "diogene-plouzane-piece-avant", "Pièce d'une maison à Plouzané avant l'intervention : outils, cartons, câbles et débris sur tout le sol",
+        "diogene-plouzane-piece-apres", "La même pièce à Plouzané après l'intervention : vide, murs et sol dégagés",
+        "Une pièce de vie"),
+    "diogene-plouzane-couloir": (
+        "diogene-plouzane-couloir-avant", "Couloir d'une maison à Plouzané avant l'intervention : sacs, plaque et objets au sol",
+        "diogene-plouzane-couloir-apres", "Le même couloir à Plouzané après l'intervention : passage dégagé et propre",
+        "Le couloir"),
+    "diogene-plouzane-garage": (
+        "diogene-plouzane-garage-avant", "Garage d'une maison à Plouzané avant l'intervention : débris, sacs, outillage et bidons partout au sol",
+        "diogene-plouzane-garage-apres", "Le même garage à Plouzané après l'intervention : sol dégagé jusqu'à la porte",
+        "Le garage"),
+}
+
+
+def pair_img(name: str, alt: str) -> str:
+    full = f"/assets/img/{name}.webp"
+    return (f'<img src="{full}" srcset="/assets/img/{name}-s.webp 480w, {full} 960w" '
+            f'sizes="(min-width:900px) 22vw, 46vw" data-full="{full}" alt="{e(alt)}" width="960" height="1280" '
+            'loading="lazy" decoding="async">')
+
+
+def c_pairs(arg: str) -> str:
+    """Pièce par pièce : photo avant et photo après côte à côte, agrandissables au clic."""
+    figs = []
+    for k in [n.strip() for n in arg.split(",") if n.strip()]:
+        b, b_alt, a, a_alt, cap = PAIRS[k]
+        cells = "".join(
+            f'<button type="button" class="zbtn" aria-label="Agrandir la photo : {e(alt)}">{pair_img(n, alt)}'
+            f'<span class="tag{c}">{lab}</span></button>'
+            for n, alt, lab, c in ((b, b_alt, "Avant", ""), (a, a_alt, "Après", " r")))
+        figs.append(f'<figure class="pair" data-rv><div class="two">{cells}</div><figcaption>{e(cap)}</figcaption></figure>')
+    return f'<div class="pairs">{"".join(figs)}</div>'
+
+
 def c_bigquote(arg: str = "") -> str:
     """Citation plein cadre sur photo : « texte|auteur|photo ». Le texte doit être extrait tel quel d'un avis."""
     text, author, shot = (arg.split("|") + ["", "", ""])[:3]
@@ -601,7 +647,7 @@ def c_map(_: str = "") -> str:
 
 COMPONENTS = {
     "gallery": c_gallery, "flow": c_flow, "beforeafter": c_beforeafter, "reviews": c_reviews, "situations": c_situations,
-    "bigquote": c_bigquote, "avisall": c_avisall,
+    "bigquote": c_bigquote, "avisall": c_avisall, "pairs": c_pairs,
     "circuit": c_circuit, "steps": c_steps, "yn": c_yn, "zone": c_zone, "callout": c_callout,
     "form": c_form, "legal": c_legal, "ticker": c_ticker, "bon": c_bon, "map": c_map,
 }

@@ -379,7 +379,7 @@
   /* ---------- Galerie : agrandissement au clic ---------- */
   var zoom = $('#zoom');
   if (zoom && typeof zoom.showModal === 'function') {
-    $$('.gal .zbtn').forEach(function (btn) {
+    $$('.gal .zbtn, .pairs .zbtn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var i = $('img', btn);
         $('img', zoom).src = i.dataset.full || i.currentSrc || i.src;
