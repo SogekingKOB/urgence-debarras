@@ -462,7 +462,8 @@ def c_yn(arg: str = "") -> str:
             '<p class="note">Nous le prévoyons au devis : ces éléments suivent des filières particulières.</p></div></div>')
 
 
-CITY_PAGES = {"Guipavas": "/debarras-guipavas/"}
+CITY_PAGES = {"Guipavas": "/debarras-guipavas/", "Plouzané": "/debarras-plouzane/",
+              "Le Relecq-Kerhuon": "/debarras-le-relecq-kerhuon/"}
 
 
 def c_zone(_: str = "") -> str:
