@@ -1,6 +1,6 @@
 # Site Urgences Débarras Brest
 
-Site statique de 33 pages, design « place nette » (validé le 20/11/2026) : blanc net, noir franc, bleu du logo (#0b2a8c) en couleur principale, jaune (#ffd60a) pour les boutons et les petites touches. Titres en Bricolage Grotesque, texte en Instrument Sans, animations Framer Motion. Le design précédent (« sobre », crème et orange) reste dans l'historique git.
+Site statique de 34 pages, design « place nette » (validé le 20/11/2026) : blanc net, noir franc, bleu du logo (#0b2a8c) en couleur principale, jaune (#ffd60a) pour les boutons et les petites touches. Titres en Bricolage Grotesque, texte en Instrument Sans, animations Framer Motion. Le design précédent (« sobre », crème et orange) reste dans l'historique git.
 
 ## Organisation
 

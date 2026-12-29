@@ -110,7 +110,8 @@ MORE_NAV = [
 ZONES = [
     ("Pays de Brest", ["Brest", "Guipavas", "Plougastel-Daoulas", "Le Relecq-Kerhuon", "Guilers", "Gouesnou",
                        "Plouzané", "Saint-Renan", "Plabennec", "Landerneau"]),
-    ("Nord et centre Finistère", ["Lesneven", "Lannilis", "Ploudalmézeau", "Landivisiau", "Morlaix",
+    ("Nord et centre Finistère", ["Lesneven", "Lannilis", "Ploudalmézeau", "Landivisiau", "Morlaix", "Taulé",
+                                  "Carantec", "Saint-Pol-de-Léon",
                                   "Carhaix-Plouguer", "Châteaulin"]),
     ("Sud Finistère", ["Quimper", "Douarnenez", "Concarneau", "Quimperlé", "Pont-l'Abbé", "Crozon"]),
 ]
@@ -463,7 +464,7 @@ def c_yn(arg: str = "") -> str:
 
 
 CITY_PAGES = {"Guipavas": "/debarras-guipavas/", "Plouzané": "/debarras-plouzane/",
-              "Le Relecq-Kerhuon": "/debarras-le-relecq-kerhuon/"}
+              "Le Relecq-Kerhuon": "/debarras-le-relecq-kerhuon/", "Morlaix": "/debarras-morlaix/"}
 
 
 def c_zone(_: str = "") -> str:
